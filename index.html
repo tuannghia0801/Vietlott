@@ -1,0 +1,2723 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vietlott Power 6/55 – Lê Tuấn Nghĩa Premium</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Mulish:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+<!-- Lucide Icons CDN -->
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  /* ── CSS RESET & VARIABLE SYSTEM ── */
+  *, *::before, *::after { 
+    box-sizing: border-box; 
+    margin: 0; 
+    padding: 0; 
+  }
+
+  :root {
+    --red-glow: rgba(229, 25, 55, 0.4);
+    --gold-glow: rgba(255, 179, 0, 0.4);
+    --dark-bg: #07070a;
+    --dark-card: rgba(18, 18, 26, 0.7);
+    --dark-card-hover: rgba(26, 26, 37, 0.85);
+    --border-color: rgba(255, 255, 255, 0.08);
+    --text-primary: #F3F4F6;
+    --text-muted: #9CA3AF;
+    --red-gradient: linear-gradient(135deg, #FF334B 0%, #D80027 100%);
+    --gold-gradient: linear-gradient(135deg, #FFC72C 0%, #D48C00 100%);
+    --green-gradient: linear-gradient(135deg, #10B981 0%, #059669 100%);
+    --glass-bg: rgba(255, 255, 255, 0.02);
+    --radius-lg: 18px;
+    --radius-md: 12px;
+    --shadow-premium: 0 20px 40px rgba(0, 0, 0, 0.5);
+  }
+
+  body {
+    background-color: var(--dark-bg);
+    background-image: 
+      radial-gradient(circle at 10% 20%, rgba(229, 25, 55, 0.05) 0%, transparent 40%),
+      radial-gradient(circle at 90% 80%, rgba(255, 179, 0, 0.04) 0%, transparent 45%);
+    color: var(--text-primary);
+    font-family: 'Mulish', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ── BACKGROUND PARTICLES CANVAS ── */
+  #particles-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.6;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: rgba(8, 8, 12, 0.8);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+    padding: 0 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 80px;
+    position: sticky; 
+    top: 0; 
+    z-index: 100;
+  }
+
+  .logo {
+    display: flex; 
+    align-items: center; 
+    gap: 16px;
+  }
+  
+  .logo-icon {
+    width: 48px; 
+    height: 48px;
+    background: var(--red-gradient);
+    border-radius: 12px;
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 24px; 
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+    box-shadow: 0 0 20px rgba(229, 25, 55, 0.5);
+  }
+
+  .logo-text { 
+    line-height: 1.2; 
+  }
+  
+  .logo-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.5px;
+  }
+  
+  .logo-sub {
+    font-size: 11px;
+    color: #FFC72C;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .sound-toggle {
+    background: var(--glass-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .sound-toggle:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: scale(1.05);
+  }
+
+  .sound-toggle.muted {
+    color: var(--text-muted);
+  }
+
+  .header-badge {
+    font-size: 12px; 
+    color: #FFC72C;
+    background: rgba(255, 199, 44, 0.1);
+    border: 1px solid rgba(255, 199, 44, 0.3);
+    border-radius: 20px; 
+    padding: 6px 14px;
+    letter-spacing: 1px; 
+    text-transform: uppercase;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    text-align: center;
+    padding: 4rem 1.5rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2.8rem, 8vw, 4.8rem);
+    font-weight: 700;
+    letter-spacing: -1px;
+    line-height: 1.05;
+    color: #fff;
+  }
+  
+  .hero h1 span { 
+    background: linear-gradient(90deg, #FF334B, #FFC72C);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  .hero p {
+    font-size: 16px; 
+    color: var(--text-muted);
+    margin-top: 15px; 
+    letter-spacing: 0.5px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* ── MAIN CONTAINER LAYOUT ── */
+  main {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 1.5rem 5rem;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 2rem;
+  }
+
+  /* ── PREMIUM PANEL/CARD ── */
+  .premium-card {
+    background: var(--dark-card);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 2.2rem 2rem;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-premium);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+  }
+
+  .premium-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #FF334B, #FFC72C);
+  }
+
+  .premium-card:hover {
+    border-color: rgba(255, 255, 255, 0.12);
+  }
+
+  .card-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .card-title span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* ── MODE TABS ── */
+  .mode-tabs {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-bottom: 1.8rem;
+  }
+  
+  .tab-btn {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 12px 6px;
+    color: var(--text-muted);
+    font-family: 'Mulish', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  
+  .tab-btn i { 
+    font-size: 18px; 
+  }
+  
+  .tab-btn:hover { 
+    border-color: rgba(255, 51, 75, 0.3); 
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.05);
+  }
+  
+  .tab-btn.active {
+    background: var(--red-gradient);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 8px 20px var(--red-glow);
+    transform: translateY(-2px);
+  }
+
+  /* ── MODE DESCRIPTION ── */
+  .mode-info-box {
+    background: rgba(255, 255, 255, 0.02);
+    border-left: 3px solid #FF334B;
+    padding: 12px 16px;
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    margin-bottom: 1.8rem;
+  }
+
+  .mode-label {
+    font-size: 13px; 
+    color: #FFC72C;
+    letter-spacing: 1px; 
+    text-transform: uppercase;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+  
+  .mode-desc {
+    font-size: 13.5px; 
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  /* ── SPIRITUAL SETTINGS PANEL ── */
+  .spiritual-settings {
+    display: none;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 12px;
+    margin-bottom: 1.8rem;
+    animation: fadeIn 0.4s ease forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .spiritual-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .spiritual-group label {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .spiritual-input, .spiritual-select {
+    background: rgba(8, 8, 12, 0.6);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--text-primary);
+    padding: 10px 14px;
+    font-family: 'Mulish', sans-serif;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.3s;
+  }
+
+  .spiritual-input:focus, .spiritual-select:focus {
+    border-color: #FFC72C;
+  }
+
+  /* ── 3D LOTTERY BALLS ── */
+  .balls-row {
+    display: flex; 
+    flex-wrap: wrap;
+    gap: 14px; 
+    justify-content: center;
+    margin-bottom: 2rem;
+    min-height: 85px;
+    align-items: center;
+  }
+  
+  .ball-wrap { 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    gap: 6px; 
+  }
+  
+  .ball {
+    width: 60px; 
+    height: 60px;
+    border-radius: 50%;
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 20px; 
+    font-weight: 700;
+    color: #fff;
+    background: radial-gradient(circle at 30% 30%, #ff5266 0%, #D80027 50%, #800014 100%);
+    box-shadow: 
+      inset -4px -4px 8px rgba(0, 0, 0, 0.6),
+      inset 4px 4px 8px rgba(255, 255, 255, 0.4),
+      0 10px 20px var(--red-glow);
+    transition: all 0.3s ease;
+    opacity: 0;
+    transform: scale(0.3) rotate(-360deg);
+  }
+  
+  .ball.animate { 
+    animation: rollIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; 
+  }
+
+  .ball.special {
+    background: radial-gradient(circle at 30% 30%, #FFE082 0%, #FFB300 50%, #B37D00 100%);
+    box-shadow: 
+      inset -4px -4px 8px rgba(0, 0, 0, 0.6),
+      inset 4px 4px 8px rgba(255, 255, 255, 0.5),
+      0 10px 20px var(--gold-glow);
+  }
+  
+  @keyframes rollIn {
+    0% { 
+      transform: scale(0.3) rotate(-360deg) translateY(-30px); 
+      opacity: 0; 
+      filter: blur(2px);
+    }
+    100% { 
+      transform: scale(1) rotate(0deg) translateY(0); 
+      opacity: 1; 
+      filter: blur(0);
+    }
+  }
+  
+  .ball-num { 
+    font-size: 11px; 
+    color: var(--text-muted); 
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── STATS GRAPHICS ── */
+  .stats-grid {
+    display: grid; 
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 1.5rem;
+  }
+  
+  .stat-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md); 
+    padding: 12px 8px;
+    text-align: center;
+    position: relative;
+  }
+  
+  .stat-val { 
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 20px; 
+    font-weight: 700; 
+    color: #fff; 
+  }
+  
+  .stat-lbl { 
+    font-size: 11px; 
+    color: var(--text-muted); 
+    margin-top: 2px; 
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .stat-bar-container {
+    height: 4px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 2px;
+    margin-top: 6px;
+    overflow: hidden;
+  }
+
+  .stat-bar {
+    height: 100%;
+    width: 0%;
+    border-radius: 2px;
+    transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* ── GENERATE BUTTONS ── */
+  .action-btn {
+    width: 100%;
+    padding: 16px;
+    background: var(--red-gradient);
+    border: none;
+    border-radius: var(--radius-md);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 8px 24px var(--red-glow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 1.25rem;
+  }
+
+  .action-btn:hover { 
+    transform: translateY(-2px); 
+    box-shadow: 0 12px 28px rgba(255, 51, 75, 0.55); 
+  }
+  
+  .action-btn:active { 
+    transform: translateY(0); 
+  }
+
+  .action-btn.secondary {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-color);
+    box-shadow: none;
+    font-size: 14px;
+    padding: 12px;
+    font-family: 'Mulish', sans-serif;
+    font-weight: 700;
+  }
+
+  .action-btn.secondary:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: none;
+  }
+
+  .btn-group-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 1.5rem;
+  }
+
+  /* ── MULTI-SET CONTROLS ── */
+  .multi-header {
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between;
+    margin-bottom: 1.2rem;
+  }
+  
+  .multi-title { 
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px; 
+    font-weight: 700; 
+    color: #fff; 
+  }
+  
+  .multi-controls { 
+    display: flex; 
+    align-items: center; 
+    gap: 8px; 
+  }
+  
+  .multi-controls label { 
+    font-size: 12px; 
+    color: var(--text-muted); 
+  }
+  
+  .multi-controls select {
+    background: rgba(8, 8, 12, 0.6); 
+    border: 1px solid var(--border-color);
+    border-radius: 8px; 
+    color: var(--text-primary); 
+    font-size: 13px;
+    padding: 6px 12px; 
+    font-family: 'Mulish', sans-serif;
+    outline: none;
+  }
+
+  .circle-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-color);
+    color: #FFC72C;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .circle-btn:hover {
+    background: rgba(255, 199, 44, 0.1);
+    border-color: rgba(255, 199, 44, 0.4);
+    transform: scale(1.08);
+  }
+
+  .sets-list { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 10px; 
+  }
+  
+  .set-row {
+    background: rgba(255, 255, 255, 0.01); 
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md); 
+    padding: 12px 16px;
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    transition: background 0.3s;
+  }
+
+  .set-row:hover {
+    background: rgba(255, 255, 255, 0.03);
+  }
+  
+  .set-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px; 
+    color: var(--text-muted);
+    min-width: 28px; 
+    font-weight: 700;
+  }
+  
+  .set-balls { 
+    display: flex; 
+    gap: 8px; 
+    flex-wrap: wrap; 
+  }
+  
+  .mini-ball {
+    width: 36px; 
+    height: 36px; 
+    border-radius: 50%;
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px; 
+    font-weight: 700;
+    color: #fff;
+    background: radial-gradient(circle at 30% 30%, #ff5266 0%, #D80027 50%, #800014 100%);
+    box-shadow: 
+      inset -2px -2px 4px rgba(0, 0, 0, 0.6),
+      inset 2px 2px 4px rgba(255, 255, 255, 0.3),
+      0 4px 8px rgba(0, 0, 0, 0.3);
+  }
+
+  .set-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .mini-action-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: color 0.2s;
+    padding: 4px;
+  }
+
+  .mini-action-btn:hover {
+    color: #FFC72C;
+  }
+
+  .mini-action-btn.delete:hover {
+    color: #FF334B;
+  }
+
+  /* ── SAVED TICKETS SECTION ── */
+  .saved-tickets-container {
+    max-height: 380px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-right: 4px;
+  }
+
+  /* Custom Scrollbar */
+  .saved-tickets-container::-webkit-scrollbar, .sets-list::-webkit-scrollbar {
+    width: 6px;
+  }
+  .saved-tickets-container::-webkit-scrollbar-track, .sets-list::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .saved-tickets-container::-webkit-scrollbar-thumb, .sets-list::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+  }
+  .saved-tickets-container::-webkit-scrollbar-thumb:hover, .sets-list::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    color: var(--text-muted);
+    font-size: 13px;
+    border: 1px dashed rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-md);
+    background: rgba(255,255,255,0.005);
+  }
+
+  .empty-state i {
+    font-size: 28px;
+    margin-bottom: 8px;
+    opacity: 0.5;
+    display: block;
+  }
+
+  /* Beautiful Retro digital lottery ticket design */
+  .ticket-card {
+    background: radial-gradient(rgba(28, 28, 40, 0.95), rgba(20, 20, 28, 0.98));
+    border: 1.5px dashed rgba(255, 255, 255, 0.12);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    position: relative;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    overflow: hidden;
+  }
+
+  .ticket-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; bottom: 0;
+    width: 4px;
+    background: var(--red-gradient);
+  }
+
+  .ticket-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    border-bottom: 1px dashed rgba(255,255,255,0.08);
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+  }
+
+  .ticket-title {
+    font-family: 'Space Grotesk', sans-serif;
+    color: #fff;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .ticket-date {
+    color: var(--text-muted);
+  }
+
+  .ticket-body {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .ticket-balls {
+    display: flex;
+    gap: 6px;
+  }
+
+  .ticket-ball {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255, 51, 75, 0.3);
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    font-family: 'Space Grotesk', sans-serif;
+    transition: all 0.3s;
+  }
+
+  /* Class for highlighting winning numbers during checker */
+  .ticket-ball.match {
+    background: var(--green-gradient) !important;
+    border-color: transparent !important;
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.6);
+    color: #fff !important;
+    transform: scale(1.08);
+  }
+
+  .ticket-ball.match-special {
+    background: var(--gold-gradient) !important;
+    border-color: transparent !important;
+    box-shadow: 0 0 10px rgba(255, 199, 44, 0.6);
+    color: #fff !important;
+    transform: scale(1.08);
+  }
+
+  .ticket-actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  .ticket-badge {
+    position: absolute;
+    bottom: 8px;
+    right: 12px;
+    font-size: 9px;
+    color: #10B981;
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: 700;
+    text-transform: uppercase;
+    display: none;
+  }
+
+  /* ── DRAW SIMULATOR ── */
+  .draw-machine-container {
+    background: rgba(0,0,0,0.3);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .draw-ball-chamber {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    border: 3px solid rgba(255, 255, 255, 0.08);
+    background: radial-gradient(circle at 50% 50%, rgba(229, 25, 55, 0.05) 0%, rgba(0,0,0,0.4) 80%);
+    margin: 0 auto 15px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 0 25px rgba(0,0,0,0.8);
+  }
+
+  /* Glowing spinning drum indicator */
+  .draw-chamber-spinner {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 2px dashed rgba(255, 179, 0, 0.15);
+    animation: spinChamber 4s linear infinite;
+    display: none;
+  }
+
+  @keyframes spinChamber {
+    to { transform: rotate(360deg); }
+  }
+
+  .draw-drum-ball {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--red-gradient);
+    position: absolute;
+    box-shadow: inset -2px -2px 5px rgba(0,0,0,0.6);
+    opacity: 0;
+  }
+
+  .draw-result-row {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    min-height: 48px;
+    align-items: center;
+    margin-bottom: 15px;
+  }
+
+  .draw-ball-slot {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px dashed rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.01);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+  }
+
+  .draw-ball-slot.filled {
+    border-style: solid;
+    border-color: transparent;
+  }
+
+  .draw-status-text {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .draw-checker-alert {
+    background: rgba(16, 185, 129, 0.08);
+    border: 1px solid rgba(16, 185, 129, 0.25);
+    padding: 12px 16px;
+    border-radius: var(--radius-md);
+    margin-top: 15px;
+    font-size: 13px;
+    color: #10B981;
+    font-weight: 700;
+    display: none;
+    align-items: center;
+    gap: 8px;
+    animation: pulseBorder 1.5s infinite alternate;
+  }
+
+  @keyframes pulseBorder {
+    from { border-color: rgba(16, 185, 129, 0.2); }
+    to { border-color: rgba(16, 185, 129, 0.6); }
+  }
+
+  /* ── RECENT HISTORY ── */
+  .history-list { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 10px; 
+  }
+  
+  .history-row {
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between;
+    padding: 10px 14px; 
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    background: rgba(255, 255, 255, 0.005);
+    border-radius: 10px;
+    font-size: 12.5px;
+    transition: background 0.3s;
+  }
+
+  .history-row:hover {
+    background: rgba(255,255,255,0.02);
+  }
+  
+  .h-date { 
+    color: var(--text-muted); 
+    width: 85px; 
+    flex-shrink: 0; 
+    font-weight: 600;
+  }
+  
+  .h-balls { 
+    display: flex; 
+    gap: 6px; 
+    flex-wrap: wrap; 
+  }
+  
+  .h-ball {
+    width: 28px; 
+    height: 28px; 
+    border-radius: 50%;
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+    font-size: 11px; 
+    font-weight: 700;
+    border: 1px solid rgba(255, 51, 75, 0.4); 
+    color: var(--text-primary);
+    background: rgba(229, 25, 55, 0.05);
+  }
+  
+  .h-sep { 
+    color: rgba(255,255,255,0.2); 
+    font-size: 14px; 
+  }
+  
+  .h-ball.special { 
+    border-color: #FFC72C; 
+    color: #FFC72C;
+    background: rgba(255, 199, 44, 0.05);
+  }
+
+  /* ── DISCLAIMER ── */
+  .disclaimer {
+    grid-column: span 2;
+    margin-top: 2rem;
+    text-align: center;
+    font-size: 11.5px; 
+    color: #555866; 
+    line-height: 1.8;
+    padding: 0 1rem;
+    border-top: 1px solid var(--border-color);
+    padding-top: 2rem;
+  }
+
+  .disclaimer strong {
+    color: var(--text-muted);
+  }
+
+  /* ── TOAST MESSAGES ── */
+  .toast-container {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .toast {
+    background: rgba(18, 18, 26, 0.95);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-left: 4px solid #FFC72C;
+    backdrop-filter: blur(10px);
+    border-radius: 8px;
+    padding: 12px 18px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transform: translateX(120%);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .toast.show {
+    transform: translateX(0);
+  }
+
+  .toast.success {
+    border-left-color: #10B981;
+  }
+
+  .toast.error {
+    border-left-color: #FF334B;
+  }
+
+  /* ── MEDIA QUERIES ── */
+  @media (max-width: 1024px) {
+    main {
+      grid-template-columns: 1fr;
+    }
+    .disclaimer {
+      grid-column: span 1;
+    }
+  }
+
+  @media (max-width: 600px) {
+    header { 
+      padding: 0 1rem; 
+      height: 72px;
+    }
+    .header-badge { 
+      display: none; 
+    }
+    .mode-tabs { 
+      grid-template-columns: repeat(3, 1fr); 
+    }
+    .mode-tabs .tab-btn:nth-child(4),
+    .mode-tabs .tab-btn:nth-child(5) {
+      grid-column: span 1;
+    }
+    .ball { 
+      width: 48px; 
+      height: 48px; 
+      font-size: 16px; 
+    }
+    .draw-ball-slot {
+      width: 36px;
+      height: 36px;
+    }
+    .draw-ball-slot .ball {
+      width: 34px;
+      height: 34px;
+      font-size: 13px;
+    }
+    .spiritual-settings {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Sync spinning animation */
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  .spinning {
+    animation: spin 1s linear infinite;
+  }
+
+  /* ── BOTTOM NAVIGATION BAR FOR MOBILE ── */
+  .mobile-nav {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 64px;
+    background: rgba(8, 8, 12, 0.95);
+    backdrop-filter: blur(20px);
+    border-top: 1px solid var(--border-color);
+    z-index: 1000;
+    grid-template-columns: repeat(4, 1fr);
+    padding-bottom: env(safe-area-inset-bottom);
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.5);
+  }
+
+  .mobile-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-family: 'Mulish', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    background: none;
+    border: none;
+    gap: 4px;
+    transition: all 0.3s ease;
+    outline: none;
+  }
+
+  .mobile-nav-item i {
+    width: 20px;
+    height: 20px;
+    transition: transform 0.3s ease, color 0.3s ease;
+  }
+
+  .mobile-nav-item:hover {
+    color: var(--text-primary);
+  }
+
+  .mobile-nav-item.active {
+    color: #FF334B;
+  }
+
+  .mobile-nav-item.active i {
+    color: #FFC72C;
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 6px var(--gold-glow));
+  }
+
+  /* Responsive visibility for tab sections */
+  @media (max-width: 1024px) {
+    .mobile-nav {
+      display: grid;
+    }
+    
+    body {
+      padding-bottom: calc(80px + env(safe-area-inset-bottom)) !important;
+    }
+
+    .tab-section {
+      display: none !important;
+    }
+    
+    body.show-tab-1 .tab-section.active-tab-1 {
+      display: block !important;
+    }
+    body.show-tab-2 .tab-section.active-tab-2 {
+      display: block !important;
+    }
+    body.show-tab-3 .tab-section.active-tab-3 {
+      display: block !important;
+    }
+    body.show-tab-4 .tab-section.active-tab-4 {
+      display: block !important;
+    }
+    
+    /* Optimize margins on mobile */
+    .premium-card {
+      margin-bottom: 1rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- BACKGROUND PARTICLES CANVAS -->
+<canvas id="particles-canvas"></canvas>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <div class="logo-icon">LTN</div>
+    <div class="logo-text">
+      <div class="logo-name">Lê Tuấn Nghĩa</div>
+      <div class="logo-sub">Power 6/55 Generator</div>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button class="sound-toggle" id="sound-btn" onclick="toggleSound()" title="Bật/Tắt âm thanh">
+      <i data-lucide="volume-2"></i>
+    </button>
+    <div class="header-badge">
+      <i data-lucide="sparkles"></i> Chọn Số May Mắn
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>CHỌN SỐ VÀNG<br><span>POWER 6/55</span></h1>
+  <p>Giải thuật tạo bộ số tiên tiến · Giả lập quay thưởng & Dò vé tự động</p>
+</div>
+
+<!-- MAIN LAYOUT -->
+<main>
+  
+  <!-- LEFT COLUMN: GENERATOR -->
+  <section>
+    <!-- MAIN GENERATOR CARD -->
+    <div class="premium-card tab-section active-tab-1" id="card-generator">
+      <div class="card-title">
+        <span><i data-lucide="settings"></i> Cấu hình bộ số</span>
+        <span style="font-size: 12px; color: var(--text-muted); font-weight: normal;">Cơ chế: Power 6/55</span>
+      </div>
+
+      <!-- MODE TABS -->
+      <div class="mode-tabs">
+        <button class="tab-btn active" onclick="setMode('balanced', this)">
+          <i data-lucide="scale"></i>Cân bằng
+        </button>
+        <button class="tab-btn" onclick="setMode('spread', this)">
+          <i data-lucide="split"></i>Trải đều
+        </button>
+        <button class="tab-btn" onclick="setMode('hot', this)">
+          <i data-lucide="flame"></i>Số nóng
+        </button>
+        <button class="tab-btn" onclick="setMode('random', this)">
+          <i data-lucide="dices"></i>Ngẫu nhiên
+        </button>
+        <button class="tab-btn" onclick="setMode('spiritual', this)">
+          <i data-lucide="moon"></i>Tâm linh
+        </button>
+      </div>
+
+      <!-- MODE DESCRIPTION -->
+      <div class="mode-info-box">
+        <div class="mode-label" id="mode-label">Cân bằng</div>
+        <div class="mode-desc" id="mode-desc">Phân chia 5 phân vùng số để chọn ra bộ số phân bố đều đặn nhất.</div>
+      </div>
+
+      <!-- SPIRITUAL SETTINGS -->
+      <div class="spiritual-settings" id="spiritual-settings">
+        <div class="spiritual-group">
+          <label for="birth-date">Ngày sinh cá nhân:</label>
+          <input type="date" id="birth-date" class="spiritual-input" value="1998-05-19" onchange="generate()">
+        </div>
+        <div class="spiritual-group">
+          <label for="zodiac-sign">Cung hoàng đạo:</label>
+          <select id="zodiac-sign" class="spiritual-select" onchange="generate()">
+            <option value="Aries">Bạch Dương (Aries)</option>
+            <option value="Taurus">Kim Ngưu (Taurus)</option>
+            <option value="Gemini">Song Tử (Gemini)</option>
+            <option value="Cancer">Cự Giải (Cancer)</option>
+            <option value="Leo">Sư Tử (Leo)</option>
+            <option value="Virgo">Xử Nữ (Virgo)</option>
+            <option value="Libra">Thiên Bình (Libra)</option>
+            <option value="Scorpio" selected>Bọ Cạp (Scorpio)</option>
+            <option value="Sagittarius">Nhân Mã (Sagittarius)</option>
+            <option value="Capricorn">Ma Kết (Capricorn)</option>
+            <option value="Aquarius">Bảo Bình (Aquarius)</option>
+            <option value="Pisces">Song Ngư (Pisces)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- LOTTERY BALLS DISPLAY -->
+      <div class="balls-row" id="balls-container"></div>
+
+      <!-- CONTROL BUTTONS -->
+      <button class="action-btn" onclick="generateAndPlaySound()">
+        <i data-lucide="refresh-cw"></i> 🎯 TẠO BỘ SỐ MỚI
+      </button>
+
+      <div class="btn-group-row">
+        <button class="action-btn secondary" onclick="saveCurrentTicket()">
+          <i data-lucide="bookmark"></i> Lưu bộ số này
+        </button>
+        <button class="action-btn secondary" onclick="downloadTicketImage()">
+          <i data-lucide="download"></i> Tải ảnh vé số
+        </button>
+      </div>
+
+      <!-- CORE STATS -->
+      <div class="stats-grid" id="stats-grid">
+        <div class="stat-card">
+          <div class="stat-val" id="stat-sum">0</div>
+          <div class="stat-lbl">Tổng điểm</div>
+          <div class="stat-bar-container"><div class="stat-bar" id="bar-sum" style="background:#FF334B;"></div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="stat-even-odd">0/0</div>
+          <div class="stat-lbl">Chẵn / Lẻ</div>
+          <div class="stat-bar-container"><div class="stat-bar" id="bar-even" style="background:#FFC72C;"></div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="stat-size">0/0</div>
+          <div class="stat-lbl">Tài / Xỉu</div>
+          <div class="stat-bar-container"><div class="stat-bar" id="bar-size" style="background:#10B981;"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MULTI GENERATOR CARD -->
+    <div class="premium-card tab-section active-tab-1" id="card-multi">
+      <div class="multi-header">
+        <div class="multi-title">Tạo nhanh hàng loạt bộ số</div>
+        <div class="multi-controls">
+          <label for="set-count">Số bộ:</label>
+          <select id="set-count">
+            <option value="3">3 bộ</option>
+            <option value="5" selected>5 bộ</option>
+            <option value="10">10 bộ</option>
+          </select>
+          <button class="circle-btn" onclick="generateMulti()" title="Tạo hàng loạt">
+            <i data-lucide="play" style="width:16px;height:16px;"></i>
+          </button>
+        </div>
+      </div>
+      
+      <div class="sets-list" id="sets-list"></div>
+    </div>
+  </section>
+
+  <!-- RIGHT COLUMN: SAVED TICKETS & SIMULATION -->
+  <section>
+    <!-- LIVE DRAW SIMULATOR -->
+    <div class="premium-card tab-section active-tab-2" id="card-draw">
+      <div class="card-title">
+        <span><i data-lucide="play-circle"></i> Giả lập quay số Vietlott</span>
+        <span style="font-size: 11px; color: #FFC72C; font-weight: 700;">LIVE DRAW</span>
+      </div>
+
+      <div class="draw-machine-container">
+        <!-- Chamber animation -->
+        <div class="draw-ball-chamber" id="draw-chamber">
+          <div class="draw-chamber-spinner" id="draw-spinner"></div>
+          <i data-lucide="help-circle" id="draw-chamber-icon" style="width:48px;height:48px;color:rgba(255,255,255,0.15);"></i>
+          <!-- Small balls inside chamber for visual effect -->
+          <div class="draw-drum-ball" style="top:20px;left:40px;"></div>
+          <div class="draw-drum-ball" style="top:60px;left:80px;background:var(--gold-gradient);"></div>
+          <div class="draw-drum-ball" style="top:80px;left:30px;"></div>
+          <div class="draw-drum-ball" style="top:40px;left:70px;"></div>
+        </div>
+
+        <!-- Result Slots -->
+        <div class="draw-result-row">
+          <div class="draw-ball-slot" id="slot-0"></div>
+          <div class="draw-ball-slot" id="slot-1"></div>
+          <div class="draw-ball-slot" id="slot-2"></div>
+          <div class="draw-ball-slot" id="slot-3"></div>
+          <div class="draw-ball-slot" id="slot-4"></div>
+          <div class="draw-ball-slot" id="slot-5"></div>
+          <div style="color:var(--text-muted);font-weight:bold;margin: 0 4px;">+</div>
+          <div class="draw-ball-slot" id="slot-special" title="Số đặc biệt Jackpot 2"></div>
+        </div>
+
+        <div class="draw-status-text" id="draw-status">Sẵn sàng giả lập lượt quay ngẫu nhiên</div>
+
+        <!-- Auto Checker Result -->
+        <div class="draw-checker-alert" id="draw-checker-alert">
+          <i data-lucide="trophy"></i> <span id="draw-checker-text"></span>
+        </div>
+      </div>
+
+      <div class="btn-group-row" style="margin-bottom:0;">
+        <button class="action-btn" id="start-draw-btn" onclick="startLiveDraw()" style="margin-bottom:0;">
+          <i data-lucide="play"></i> BẮT ĐẦU QUAY
+        </button>
+        <button class="action-btn secondary" onclick="resetDrawMachine()" style="padding:14px;">
+          Đặt lại
+        </button>
+      </div>
+    </div>
+
+    <!-- SAVED COMBINATIONS -->
+    <div class="premium-card tab-section active-tab-3" id="card-saved">
+      <div class="card-title">
+        <span><i data-lucide="bookmark-check"></i> Vé số của bạn (Đã lưu)</span>
+        <button class="mini-action-btn delete" onclick="clearAllSavedTickets()" title="Xóa tất cả vé">
+          <i data-lucide="trash-2" style="width:16px;height:16px;"></i>
+        </button>
+      </div>
+
+      <div class="saved-tickets-container" id="saved-tickets-list">
+        <!-- Will be populated dynamically -->
+      </div>
+    </div>
+
+    <!-- HISTORICAL RESULTS -->
+    <div class="premium-card tab-section active-tab-4" id="card-history">
+      <div class="card-title" style="flex-wrap: wrap; gap: 8px;">
+        <span><i data-lucide="history"></i> Kết quả thực tế gần đây</span>
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <span id="sync-status" style="font-size: 11px; color: var(--text-muted); font-weight: normal;">Chưa cập nhật</span>
+          <button class="mini-action-btn" id="sync-btn" onclick="syncRealtimeResults()" title="Đồng bộ kết quả từ Vietlott">
+            <i data-lucide="refresh-cw" id="sync-icon" style="width: 14px; height: 14px;"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="history-list" id="history-list">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<div class="disclaimer">
+  ⚠️ <strong>Cảnh báo:</strong> Website này chỉ hỗ trợ tạo bộ số ngẫu nhiên theo mô hình toán học giải trí.<br>
+  Kết quả xổ số Vietlott thực tế hoàn toàn ngẫu nhiên và không có bất kỳ thuật toán nào đảm bảo khả năng trúng thưởng.<br>
+  Hãy tham gia chơi có trách nhiệm và coi đây là một hình thức giải trí vui vẻ. Thiết kế bởi <strong>Lê Tuấn Nghĩa © 2026</strong>
+</div>
+
+<!-- TOAST MESSAGE CONTAINER -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- HIDDEN CANVAS FOR EXPORTING IMAGES -->
+<canvas id="export-canvas" style="display:none;"></canvas>
+
+<!-- BOTTOM NAVIGATION BAR FOR MOBILE -->
+<nav class="mobile-nav">
+  <button class="mobile-nav-item active" onclick="switchMobileTab(1, this)">
+    <i data-lucide="sparkles"></i>
+    <span>Tạo số</span>
+  </button>
+  <button class="mobile-nav-item" onclick="switchMobileTab(2, this)">
+    <i data-lucide="play-circle"></i>
+    <span>Giả lập</span>
+  </button>
+  <button class="mobile-nav-item" onclick="switchMobileTab(3, this)">
+    <i data-lucide="bookmark-check"></i>
+    <span>Vé đã lưu</span>
+  </button>
+  <button class="mobile-nav-item" onclick="switchMobileTab(4, this)">
+    <i data-lucide="history"></i>
+    <span>Kết quả</span>
+  </button>
+</nav>
+
+<!-- APPLICATION LOGIC & SOUND EFFECTS -->
+<script>
+// --- HISTORICAL DRAW RESULTS FROM REAL LIFE ---
+let HISTORY = [
+  { date: '19/05/2026', nums: [12,39,40,45,48,53], special: 21, drawId: '01347' },
+  { date: '16/05/2026', nums: [8,25,32,36,39,47],  special: 50, drawId: '01346' },
+  { date: '14/05/2026', nums: [26,28,39,41,48,55], special: 50, drawId: '01345' },
+  { date: '12/05/2026', nums: [2,11,22,26,31,38],  special: 15, drawId: '01344' },
+  { date: '09/05/2026', nums: [3,10,32,37,45,55],  special: 46, drawId: '01343' },
+  { date: '07/05/2026', nums: [13,14,33,44,46,50], special: 47, drawId: '01342' },
+  { date: '05/05/2026', nums: [4,6,8,17,30,50],    special: 32, drawId: '01341' },
+  { date: '02/05/2026', nums: [9,21,22,26,33,51],  special: 17, drawId: '01340' },
+];
+
+let currentMode = 'balanced';
+let currentGeneratedNumbers = [];
+let savedTickets = [];
+let soundEnabled = true;
+
+// --- WEB AUDIO API CONTROLLER ---
+const Sound = {
+  ctx: null,
+  init() {
+    if (!this.ctx) {
+      this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+  },
+  playClick() {
+    if (!soundEnabled) return;
+    this.init();
+    const osc = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
+    osc.connect(gain);
+    gain.connect(this.ctx.destination);
+    
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(350, this.ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(80, this.ctx.currentTime + 0.08);
+    
+    gain.gain.setValueAtTime(0.08, this.ctx.currentTime);
+    gain.gain.linearRampToValueAtTime(0.001, this.ctx.currentTime + 0.08);
+    
+    osc.start();
+    osc.stop(this.ctx.currentTime + 0.08);
+  },
+  playPop(index) {
+    if (!soundEnabled) return;
+    this.init();
+    const osc = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
+    osc.connect(gain);
+    gain.connect(this.ctx.destination);
+    
+    osc.type = 'triangle';
+    // Arpeggiated sound based on ball reveal index
+    const baseFreq = 220 + index * 55;
+    osc.frequency.setValueAtTime(baseFreq, this.ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.4, this.ctx.currentTime + 0.15);
+    
+    gain.gain.setValueAtTime(0.12, this.ctx.currentTime);
+    gain.gain.linearRampToValueAtTime(0.001, this.ctx.currentTime + 0.15);
+    
+    osc.start();
+    osc.stop(this.ctx.currentTime + 0.15);
+  },
+  playDrumRoll() {
+    if (!soundEnabled) return;
+    this.init();
+    // Simulate low rolling sound using noise or frequency sweep
+    const osc = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
+    osc.connect(gain);
+    gain.connect(this.ctx.destination);
+    
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(60, this.ctx.currentTime);
+    osc.frequency.linearRampToValueAtTime(120, this.ctx.currentTime + 0.5);
+    
+    gain.gain.setValueAtTime(0.05, this.ctx.currentTime);
+    gain.gain.linearRampToValueAtTime(0.001, this.ctx.currentTime + 0.5);
+    
+    osc.start();
+    osc.stop(this.ctx.currentTime + 0.5);
+  },
+  playTrophySound() {
+    if (!soundEnabled) return;
+    this.init();
+    const now = this.ctx.currentTime;
+    // C Major Arpeggio: C5 -> E5 -> G5 -> C6
+    const freqs = [523.25, 659.25, 783.99, 1046.50];
+    freqs.forEach((freq, i) => {
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.connect(gain);
+      gain.connect(this.ctx.destination);
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now + i * 0.1);
+      gain.gain.setValueAtTime(0.1, now + i * 0.1);
+      gain.gain.linearRampToValueAtTime(0.001, now + i * 0.1 + 0.35);
+      osc.start(now + i * 0.1);
+      osc.stop(now + i * 0.1 + 0.4);
+    });
+  }
+};
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  const btn = document.getElementById('sound-btn');
+  if (soundEnabled) {
+    btn.classList.remove('muted');
+    btn.innerHTML = '<i data-lucide="volume-2"></i>';
+    showToast('Bật âm thanh hiệu ứng', 'success');
+  } else {
+    btn.classList.add('muted');
+    btn.innerHTML = '<i data-lucide="volume-x"></i>';
+    showToast('Tắt âm thanh hiệu ứng', 'info');
+  }
+  lucide.createIcons();
+}
+
+// --- PARTICLE BACKGROUND ---
+const canvas = document.getElementById('particles-canvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+class Particle {
+  constructor() {
+    this.reset();
+  }
+  reset() {
+    this.x = Math.random() * canvas.width;
+    this.y = Math.random() * canvas.height + canvas.height;
+    this.size = Math.random() * 8 + 3;
+    this.speedY = -(Math.random() * 0.6 + 0.2);
+    this.speedX = Math.random() * 0.4 - 0.2;
+    // Red, yellow, or gold neon particles
+    const colors = ['rgba(229, 25, 55, 0.15)', 'rgba(255, 179, 0, 0.15)', 'rgba(255, 255, 255, 0.08)'];
+    this.color = colors[Math.floor(Math.random() * colors.length)];
+  }
+  update() {
+    this.y += this.speedY;
+    this.x += this.speedX;
+    if (this.y < -20 || this.x < -20 || this.x > canvas.width + 20) {
+      this.reset();
+    }
+  }
+  draw() {
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fillStyle = this.color;
+    ctx.shadowBlur = 8;
+    ctx.shadowColor = this.color;
+    ctx.fill();
+    ctx.shadowBlur = 0; // reset
+  }
+}
+
+// Initialize particles
+for(let i = 0; i < 35; i++) {
+  particles.push(new Particle());
+  // Distribute randomly across screen on start
+  particles[i].y = Math.random() * canvas.height;
+}
+
+function animateParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => {
+    p.update();
+    p.draw();
+  });
+  requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+// --- NUMEROLOGY & ASTROLOGY (TÂM LINH) SYSTEM ---
+const ZODIAC_SEEDS = {
+  Aries: 4, Taurus: 8, Gemini: 15, Cancer: 16, Leo: 23, Virgo: 42,
+  Libra: 7, Scorpio: 13, Sagittarius: 19, Capricorn: 28, Aquarius: 37, Pisces: 49
+};
+
+function getNumerologySeed(birthdateStr, zodiac) {
+  if (!birthdateStr) return 42;
+  const digits = birthdateStr.replace(/[^0-9]/g, '');
+  let sum = 0;
+  for (let char of digits) {
+    sum += parseInt(char);
+  }
+  // Reduce to single digit or master number
+  while (sum > 9 && sum !== 11 && sum !== 22 && sum !== 33) {
+    let temp = 0;
+    for (let char of String(sum)) {
+      temp += parseInt(char);
+    }
+    sum = temp;
+  }
+  return sum + (ZODIAC_SEEDS[zodiac] || 13);
+}
+
+// Custom seeded random number generator (LGC)
+function seededRandom(seed) {
+  let x = Math.sin(seed++) * 10000;
+  return x - Math.floor(x);
+}
+
+// --- GENERATION ALGORITHMS ---
+const modeInfo = {
+  balanced: { 
+    label: 'Cân bằng', 
+    desc: 'Bảo đảm phân phối trải đều trên tất cả các khoảng số: 1-11, 12-22, 23-33, 34-44, 45-55 cộng thêm một số ngẫu nhiên.' 
+  },
+  spread: { 
+    label: 'Trải đều', 
+    desc: 'Lọc các bộ số có khoảng cách giữa hai số liên tiếp bất kỳ ít nhất là 5 đơn vị. Điều này loại bỏ các cụm số liền nhau.' 
+  },
+  hot: { 
+    label: 'Số nóng',  
+    desc: 'Được tính từ tần suất xuất hiện trong kết quả lịch sử. Lấy 3 số nóng nhất + 2 số chưa từng xuất hiện + 1 số ngẫu nhiên.' 
+  },
+  random: { 
+    label: 'Ngẫu nhiên', 
+    desc: 'Cơ chế chọn ngẫu nhiên thuần túy, mô phỏng lồng quay cơ học của Vietlott một cách chân thực nhất.' 
+  },
+  spiritual: { 
+    label: 'Tâm linh may mắn', 
+    desc: 'Sử dụng Thần số học từ ngày sinh cá nhân kết hợp Cung hoàng đạo của bạn để tính toán bộ số may mắn chuyên biệt.' 
+  }
+};
+
+function pickRandom(arr, n) {
+  const a = [...arr]; 
+  const r = [];
+  while(r.length < n && a.length > 0) {
+    const i = Math.floor(Math.random() * a.length);
+    r.push(a.splice(i, 1)[0]);
+  }
+  return r.sort((a,b)=>a-b);
+}
+
+function freq() {
+  const f = {};
+  HISTORY.forEach(h => h.nums.forEach(n => f[n] = (f[n] || 0) + 1));
+  return f;
+}
+
+function generateNumbers(mode) {
+  const all = Array.from({length: 55}, (_, i) => i + 1);
+  let nums = [];
+
+  if (mode === 'balanced') {
+    const zones = [[1, 11], [12, 22], [23, 33], [34, 44], [45, 55]];
+    zones.forEach(([a, b]) => {
+      const pool = all.filter(n => n >= a && n <= b);
+      nums.push(pool[Math.floor(Math.random() * pool.length)]);
+    });
+    const remaining = all.filter(n => !nums.includes(n));
+    nums.push(remaining[Math.floor(Math.random() * remaining.length)]);
+  } 
+  else if (mode === 'spread') {
+    let pool = [...all];
+    let tries = 0;
+    while(nums.length < 6 && tries < 3000) {
+      const n = pool[Math.floor(Math.random() * pool.length)];
+      if (nums.every(x => Math.abs(x - n) >= 5)) {
+        nums.push(n);
+        pool = pool.filter(x => x !== n);
+      }
+      tries++;
+    }
+    if (nums.length < 6) nums = pickRandom(all, 6);
+  } 
+  else if (mode === 'hot') {
+    const f = freq();
+    const appeared = Object.keys(f).map(Number);
+    const notAppeared = all.filter(n => !appeared.includes(n));
+    const sorted = appeared.sort((a, b) => (f[b] || 0) - (f[a] || 0));
+    
+    // 3 most frequent numbers
+    const top3 = sorted.slice(0, 3);
+    // 2 coldest/unappeared numbers
+    const cold2 = notAppeared.length >= 2 ? pickRandom(notAppeared, 2) : pickRandom(all.filter(n => !top3.includes(n)), 2);
+    // 1 standard random number to complete
+    const remaining = all.filter(n => !top3.includes(n) && !cold2.includes(n));
+    const random1 = [remaining[Math.floor(Math.random() * remaining.length)]];
+    
+    nums = [...top3, ...cold2, ...random1];
+  } 
+  else if (mode === 'spiritual') {
+    const birthdate = document.getElementById('birth-date').value;
+    const zodiac = document.getElementById('zodiac-sign').value;
+    // Generate a unique base seed
+    let seed = getNumerologySeed(birthdate, zodiac);
+    
+    const pool = [...all];
+    const picked = [];
+    
+    // Add current date element to make it dynamic day-by-day while keeping it consistent per day
+    const today = new Date();
+    const dateSeed = today.getDate() + today.getMonth() + today.getFullYear();
+    seed += dateSeed;
+
+    for (let i = 0; i < 6; i++) {
+      // Use LGC to generate sequence of numbers
+      const r = seededRandom(seed + i * 77);
+      const index = Math.floor(r * pool.length);
+      picked.push(pool.splice(index, 1)[0]);
+    }
+    nums = picked;
+  }
+  else {
+    // Pure random
+    nums = pickRandom(all, 6);
+  }
+
+  return nums.sort((a,b)=>a-b);
+}
+
+// --- UI RENDERERS ---
+function setMode(mode, btn) {
+  currentMode = mode;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  const spiritualPanel = document.getElementById('spiritual-settings');
+  if (mode === 'spiritual') {
+    spiritualPanel.style.display = 'grid';
+  } else {
+    spiritualPanel.style.display = 'none';
+  }
+
+  Sound.playClick();
+  generate();
+}
+
+function generate() {
+  const nums = generateNumbers(currentMode);
+  currentGeneratedNumbers = nums;
+  const info = modeInfo[currentMode];
+  document.getElementById('mode-label').textContent = info.label;
+  document.getElementById('mode-desc').textContent = info.desc;
+
+  const container = document.getElementById('balls-container');
+  container.innerHTML = '';
+  
+  nums.forEach((n, i) => {
+    const w = document.createElement('div');
+    w.className = 'ball-wrap';
+    
+    const b = document.createElement('div');
+    b.className = 'ball';
+    b.textContent = String(n).padStart(2, '0');
+    w.appendChild(b);
+    
+    const l = document.createElement('div');
+    l.className = 'ball-num';
+    l.textContent = '#' + (i + 1);
+    w.appendChild(l);
+    
+    container.appendChild(w);
+
+    // Staggered roll-in animation and sound pops
+    setTimeout(() => {
+      b.classList.add('animate');
+      Sound.playPop(i);
+    }, i * 90);
+  });
+
+  // Calculate & Display Stats
+  const sum = nums.reduce((a, b) => a + b, 0);
+  const evenCount = nums.filter(n => n % 2 === 0).length;
+  const oddCount = 6 - evenCount;
+  const bigCount = nums.filter(n => n > 28).length;
+  const smallCount = 6 - bigCount;
+
+  // Animate stats
+  document.getElementById('stat-sum').textContent = sum;
+  document.getElementById('stat-even-odd').textContent = `${evenCount}C/${oddCount}L`;
+  document.getElementById('stat-size').textContent = `${bigCount}T/${smallCount}X`;
+
+  // Update progress bars (standard normal range for 6/55 sum is 110-226)
+  const sumPercent = Math.min(Math.max(((sum - 21) / 312) * 100, 0), 100);
+  document.getElementById('bar-sum').style.width = `${sumPercent}%`;
+  document.getElementById('bar-even').style.width = `${(evenCount / 6) * 100}%`;
+  document.getElementById('bar-size').style.width = `${(bigCount / 6) * 100}%`;
+}
+
+function generateAndPlaySound() {
+  Sound.playClick();
+  generate();
+}
+
+// --- MULTI-SET GENERATION ---
+function generateMulti() {
+  Sound.playClick();
+  const count = parseInt(document.getElementById('set-count').value);
+  const list = document.getElementById('sets-list');
+  list.innerHTML = '';
+  
+  for(let i = 0; i < count; i++) {
+    // Introduce dynamic delay for variation
+    const nums = generateNumbers(currentMode === 'spiritual' ? 'random' : currentMode);
+    
+    const row = document.createElement('div');
+    row.className = 'set-row';
+    
+    const label = document.createElement('div');
+    label.className = 'set-num';
+    label.textContent = 'Bộ ' + String(i + 1).padStart(2, '0');
+    row.appendChild(label);
+    
+    const balls = document.createElement('div');
+    balls.className = 'set-balls';
+    nums.forEach(n => {
+      const b = document.createElement('div');
+      b.className = 'mini-ball';
+      b.textContent = String(n).padStart(2, '0');
+      balls.appendChild(b);
+    });
+    row.appendChild(balls);
+
+    // Save action inside the row
+    const actions = document.createElement('div');
+    actions.className = 'set-actions';
+    
+    const saveBtn = document.createElement('button');
+    saveBtn.className = 'mini-action-btn';
+    saveBtn.innerHTML = '<i data-lucide="bookmark" style="width:16px;height:16px;"></i>';
+    saveBtn.onclick = () => saveDirectTicket(nums);
+    saveBtn.title = "Lưu bộ số này";
+    
+    actions.appendChild(saveBtn);
+    row.appendChild(actions);
+    
+    list.appendChild(row);
+  }
+  lucide.createIcons();
+}
+
+// --- SAVED TICKETS STATE MANAGEMENT (LOCALSTORAGE) ---
+function loadSavedTickets() {
+  const data = localStorage.getItem('vietlott_saved_tickets');
+  if (data) {
+    try {
+      savedTickets = JSON.parse(data);
+    } catch(e) {
+      savedTickets = [];
+    }
+  } else {
+    savedTickets = [];
+  }
+  renderSavedTickets();
+}
+
+function saveCurrentTicket() {
+  if (currentGeneratedNumbers.length === 0) return;
+  saveDirectTicket(currentGeneratedNumbers);
+}
+
+function saveDirectTicket(nums) {
+  // Check if ticket already exists to prevent duplicate spam
+  const signature = nums.join(',');
+  const exists = savedTickets.some(t => t.nums.join(',') === signature);
+  if (exists) {
+    showToast('Bộ số này đã có trong danh sách lưu trữ!', 'error');
+    return;
+  }
+
+  const now = new Date();
+  const dateStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')} - ${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth()+1).padStart(2, '0')}`;
+  
+  const ticket = {
+    id: Date.now().toString() + Math.random().toString(36).substr(2, 5),
+    nums: [...nums],
+    date: dateStr,
+    mode: currentMode
+  };
+
+  savedTickets.unshift(ticket);
+  localStorage.setItem('vietlott_saved_tickets', JSON.stringify(savedTickets));
+  renderSavedTickets();
+  Sound.playTrophySound();
+  showToast('Đã lưu vé số thành công!', 'success');
+}
+
+function deleteTicket(id) {
+  Sound.playClick();
+  savedTickets = savedTickets.filter(t => t.id !== id);
+  localStorage.setItem('vietlott_saved_tickets', JSON.stringify(savedTickets));
+  renderSavedTickets();
+  showToast('Đã xóa vé số khỏi bộ nhớ.', 'info');
+}
+
+function clearAllSavedTickets() {
+  if (savedTickets.length === 0) return;
+  if (confirm('Bạn có chắc chắn muốn xóa tất cả vé số đã lưu không?')) {
+    Sound.playClick();
+    savedTickets = [];
+    localStorage.removeItem('vietlott_saved_tickets');
+    renderSavedTickets();
+    showToast('Đã xóa toàn bộ vé lưu trữ.', 'info');
+  }
+}
+
+function renderSavedTickets() {
+  const container = document.getElementById('saved-tickets-list');
+  container.innerHTML = '';
+  
+  if (savedTickets.length === 0) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <i data-lucide="inbox"></i>
+        Chưa có vé số nào được lưu.<br>Ấn nút "Lưu bộ số" ở trên để lưu trữ.
+      </div>
+    `;
+    lucide.createIcons();
+    return;
+  }
+
+  savedTickets.forEach(ticket => {
+    const card = document.createElement('div');
+    card.className = 'ticket-card';
+    card.id = `ticket-${ticket.id}`;
+    
+    // Header
+    const header = document.createElement('div');
+    header.className = 'ticket-header';
+    
+    const title = document.createElement('div');
+    title.className = 'ticket-title';
+    title.innerHTML = `<i data-lucide="ticket" style="width:12px;height:12px;display:inline-block;vertical-align:middle;margin-right:4px;"></i> Vé Power 6/55`;
+    
+    const date = document.createElement('div');
+    date.className = 'ticket-date';
+    date.textContent = ticket.date;
+    
+    header.appendChild(title);
+    header.appendChild(date);
+    card.appendChild(header);
+
+    // Body
+    const body = document.createElement('div');
+    body.className = 'ticket-body';
+
+    const ballsWrap = document.createElement('div');
+    ballsWrap.className = 'ticket-balls';
+    
+    ticket.nums.forEach(n => {
+      const b = document.createElement('div');
+      b.className = 'ticket-ball';
+      b.textContent = String(n).padStart(2, '0');
+      b.dataset.num = n;
+      ballsWrap.appendChild(b);
+    });
+    body.appendChild(ballsWrap);
+
+    // Actions
+    const actions = document.createElement('div');
+    actions.className = 'ticket-actions';
+
+    const dlBtn = document.createElement('button');
+    dlBtn.className = 'mini-action-btn';
+    dlBtn.innerHTML = '<i data-lucide="download" style="width:14px;height:14px;"></i>';
+    dlBtn.onclick = () => downloadSpecificTicketImage(ticket.nums, ticket.date);
+    dlBtn.title = "Tải ảnh vé này";
+
+    const delBtn = document.createElement('button');
+    delBtn.className = 'mini-action-btn delete';
+    delBtn.innerHTML = '<i data-lucide="trash" style="width:14px;height:14px;"></i>';
+    delBtn.onclick = () => deleteTicket(ticket.id);
+    delBtn.title = "Xóa vé";
+
+    actions.appendChild(dlBtn);
+    actions.appendChild(delBtn);
+    body.appendChild(actions);
+    
+    card.appendChild(body);
+
+    // Award Badge (Hidden by default, shown after check)
+    const badge = document.createElement('div');
+    badge.className = 'ticket-badge';
+    badge.id = `badge-${ticket.id}`;
+    card.appendChild(badge);
+
+    container.appendChild(card);
+  });
+  lucide.createIcons();
+}
+
+// --- HISTORICAL RESULTS RENDERER ---
+let historyLimit = 20;
+
+function renderHistory() {
+  const container = document.getElementById('history-list');
+  container.innerHTML = '';
+  
+  const visibleHistory = HISTORY.slice(0, historyLimit);
+  
+  visibleHistory.forEach(h => {
+    const row = document.createElement('div');
+    row.className = 'history-row';
+    
+    const dateInfo = document.createElement('div');
+    dateInfo.className = 'h-date';
+    
+    const dateText = document.createElement('div');
+    dateText.textContent = h.date;
+    dateInfo.appendChild(dateText);
+    
+    if (h.drawId) {
+      const drawIdText = document.createElement('div');
+      drawIdText.style.fontSize = '10px';
+      drawIdText.style.color = '#FFC72C';
+      drawIdText.style.marginTop = '2px';
+      drawIdText.textContent = `Kỳ #${h.drawId}`;
+      dateInfo.appendChild(drawIdText);
+    }
+    
+    const balls = document.createElement('div');
+    balls.className = 'h-balls';
+    
+    h.nums.forEach(n => {
+      const b = document.createElement('div');
+      b.className = 'h-ball';
+      b.textContent = String(n).padStart(2, '0');
+      balls.appendChild(b);
+    });
+    
+    const sep = document.createElement('div');
+    sep.className = 'h-sep'; 
+    sep.textContent = '|';
+    
+    const sp = document.createElement('div');
+    sp.className = 'h-ball special';
+    sp.textContent = String(h.special).padStart(2, '0');
+    sp.title = "Số phụ đặc biệt";
+    
+    row.appendChild(dateInfo);
+    row.appendChild(balls);
+    row.appendChild(sep);
+    row.appendChild(sp);
+    
+    container.appendChild(row);
+  });
+
+  // Handle Load More Button
+  let loadMoreBtn = document.getElementById('load-more-history');
+  if (!loadMoreBtn) {
+    loadMoreBtn = document.createElement('button');
+    loadMoreBtn.id = 'load-more-history';
+    loadMoreBtn.className = 'action-btn secondary';
+    loadMoreBtn.style.marginTop = '1.5rem';
+    loadMoreBtn.style.width = '100%';
+    loadMoreBtn.innerHTML = '<i data-lucide="chevron-down"></i> XEM THÊM KẾT QUẢ';
+    loadMoreBtn.onclick = () => {
+      historyLimit += 20;
+      renderHistory();
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    };
+    container.parentNode.appendChild(loadMoreBtn);
+  }
+  
+  if (HISTORY.length > historyLimit) {
+    loadMoreBtn.style.display = 'flex';
+  } else {
+    loadMoreBtn.style.display = 'none';
+  }
+}
+
+// --- REAL-TIME SYNCING SYSTEM FROM VIETLOTT.VN ---
+const VIETLOTT_URL = 'https://www.vietlott.vn/vi/trung-thuong/ket-qua-trung-thuong/winning-number-655';
+const PROXIES = [
+  url => `https://corsproxy.io/?${encodeURIComponent(url)}`,
+  url => `https://api.allorigins.win/get?url=${encodeURIComponent(url)}`
+];
+
+async function fetchHtmlWithFallback() {
+  let lastError = null;
+  for (let i = 0; i < PROXIES.length; i++) {
+    try {
+      const proxyUrl = PROXIES[i](VIETLOTT_URL);
+      console.log(`Attempting to fetch with proxy ${i + 1}: ${proxyUrl}`);
+      const response = await fetch(proxyUrl);
+      if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+      
+      if (proxyUrl.includes('allorigins.win')) {
+        const json = await response.json();
+        return json.contents;
+      } else {
+        return await response.text();
+      }
+    } catch (e) {
+      console.warn(`Proxy ${i + 1} failed:`, e);
+      lastError = e;
+    }
+  }
+  throw lastError || new Error("All proxies failed");
+}
+
+function parseDateStr(dateStr) {
+  const parts = dateStr.split('/');
+  if (parts.length === 3) {
+    return new Date(parts[2], parts[1] - 1, parts[0]);
+  }
+  return new Date(0);
+}
+
+async function syncRealtimeResults() {
+  const syncBtn = document.getElementById('sync-btn');
+  const syncIcon = document.getElementById('sync-icon');
+  const syncStatus = document.getElementById('sync-status');
+  
+  if (syncIcon.classList.contains('spinning')) return; // Avoid double click
+  
+  // Start sync state
+  syncIcon.classList.add('spinning');
+  syncStatus.textContent = 'Đang đồng bộ...';
+  syncStatus.style.color = '#FFC72C';
+  showToast('Đang đồng bộ kết quả mới nhất từ Vietlott...', 'info');
+  
+  try {
+    const htmlText = await fetchHtmlWithFallback();
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(htmlText, 'text/html');
+    
+    const rows = doc.querySelectorAll('table tbody tr');
+    const parsedHistory = [];
+    
+    rows.forEach(row => {
+      const cells = row.querySelectorAll('td');
+      if (cells.length >= 3) {
+        const dateStr = cells[0].textContent.trim();
+        const drawIdStr = cells[1].textContent.trim();
+        
+        const spans = Array.from(cells[2].querySelectorAll('.bong_tron'));
+        if (spans.length >= 7) {
+          const nums = spans.slice(0, 6).map(span => parseInt(span.textContent.trim(), 10));
+          const special = parseInt(spans[6].textContent.trim(), 10);
+          
+          if (dateStr && drawIdStr && nums.every(n => !isNaN(n)) && !isNaN(special)) {
+            parsedHistory.push({
+              date: dateStr,
+              drawId: drawIdStr,
+              nums: nums.sort((a,b)=>a-b),
+              special: special
+            });
+          }
+        }
+      }
+    });
+    
+    if (parsedHistory.length === 0) {
+      throw new Error("Không thể phân tích cú pháp dữ liệu từ HTML.");
+    }
+    
+    let updatedCount = 0;
+    parsedHistory.forEach(newDraw => {
+      const index = HISTORY.findIndex(oldDraw => 
+        oldDraw.date === newDraw.date || 
+        (oldDraw.drawId && oldDraw.drawId === newDraw.drawId)
+      );
+      
+      if (index !== -1) {
+        if (!HISTORY[index].drawId && newDraw.drawId) {
+          HISTORY[index].drawId = newDraw.drawId;
+          updatedCount++;
+        }
+      } else {
+        HISTORY.push(newDraw);
+        updatedCount++;
+      }
+    });
+    
+    HISTORY.sort((a, b) => parseDateStr(b.date) - parseDateStr(a.date));
+    
+    renderHistory();
+    localStorage.setItem('vietlott_history_cache', JSON.stringify(HISTORY));
+    
+    const now = new Date();
+    const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+    syncStatus.textContent = `Cập nhật: ${timeStr}`;
+    syncStatus.style.color = '#10B981';
+    
+    if (updatedCount > 0) {
+      showToast(`Đã đồng bộ thành công! Cập nhật ${updatedCount} kỳ quay mới.`, 'success');
+      Sound.playTrophySound();
+    } else {
+      showToast('Đồng bộ thành công! Dữ liệu đã là mới nhất.', 'success');
+      Sound.playClick();
+    }
+    
+  } catch (error) {
+    console.error("Sync failed:", error);
+    syncStatus.textContent = 'Lỗi đồng bộ';
+    syncStatus.style.color = '#FF334B';
+    showToast('Lỗi đồng bộ dữ liệu. Đang hiển thị kết quả cũ.', 'error');
+  } finally {
+    syncIcon.classList.remove('spinning');
+  }
+}
+
+// Keep DEFAULT_HISTORY as fallback in case fetch and localStorage fail
+const DEFAULT_HISTORY = [...HISTORY];
+
+async function loadHistory() {
+  // First load from localStorage cache for instant display
+  const cached = localStorage.getItem('vietlott_history_cache');
+  if (cached) {
+    try {
+      HISTORY = JSON.parse(cached);
+      renderHistory();
+    } catch(e) {
+      console.error("Failed to parse cached history", e);
+    }
+  }
+
+  // Attempt to load full results from the scraper results file
+  try {
+    const response = await fetch('./data/results.json');
+    if (response.ok) {
+      const data = await response.json();
+      if (Array.isArray(data) && data.length > 0) {
+        HISTORY = data;
+        localStorage.setItem('vietlott_history_cache', JSON.stringify(HISTORY));
+        console.log(`Successfully loaded ${HISTORY.length} records from results.json`);
+        
+        const syncStatus = document.getElementById('sync-status');
+        if (syncStatus) {
+          syncStatus.textContent = 'Đồng bộ từ JSON';
+          syncStatus.style.color = '#10B981';
+        }
+        renderHistory();
+        return; // Skip fallback
+      }
+    }
+  } catch (error) {
+    console.warn("Could not fetch ./data/results.json (expected if running locally via file://):", error);
+  }
+
+  // Fallback to default hardcoded history if empty
+  if (HISTORY.length === 0) {
+    HISTORY = DEFAULT_HISTORY;
+    renderHistory();
+  }
+}
+
+function switchMobileTab(tabIndex, btn) {
+  if (typeof Sound !== 'undefined' && typeof Sound.playClick === 'function') {
+    Sound.playClick();
+  }
+  
+  // Update nav button active classes
+  document.querySelectorAll('.mobile-nav-item').forEach(item => {
+    item.classList.remove('active');
+  });
+  if (btn) {
+    btn.classList.add('active');
+  }
+  
+  // Update body show-tab class
+  document.body.classList.remove('show-tab-1', 'show-tab-2', 'show-tab-3', 'show-tab-4');
+  document.body.classList.add(`show-tab-${tabIndex}`);
+  
+  // Scroll to top smoothly
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// --- LIVE DRAW SIMULATOR MECHANICS ---
+let drawState = {
+  isRunning: false,
+  results: [],
+  special: null,
+  timer: null
+};
+
+function resetDrawMachine() {
+  if (drawState.isRunning) {
+    clearInterval(drawState.timer);
+  }
+  
+  drawState = {
+    isRunning: false,
+    results: [],
+    special: null,
+    timer: null
+  };
+
+  // Reset UI
+  for (let i = 0; i < 6; i++) {
+    const slot = document.getElementById(`slot-${i}`);
+    slot.innerHTML = '';
+    slot.className = 'draw-ball-slot';
+  }
+  const specialSlot = document.getElementById('slot-special');
+  specialSlot.innerHTML = '';
+  specialSlot.className = 'draw-ball-slot';
+
+  document.getElementById('draw-chamber-icon').style.display = 'block';
+  document.getElementById('draw-spinner').style.display = 'none';
+  document.getElementById('draw-status').textContent = 'Sẵn sàng giả lập lượt quay ngẫu nhiên';
+  document.getElementById('draw-checker-alert').style.display = 'none';
+  document.getElementById('start-draw-btn').disabled = false;
+  document.getElementById('start-draw-btn').innerHTML = '<i data-lucide="play"></i> BẮT ĐẦU QUAY';
+  lucide.createIcons();
+
+  // Reset ticket highlight matches
+  document.querySelectorAll('.ticket-ball').forEach(b => {
+    b.className = 'ticket-ball';
+  });
+  document.querySelectorAll('.ticket-badge').forEach(badge => {
+    badge.style.display = 'none';
+  });
+}
+
+function startLiveDraw() {
+  if (drawState.isRunning) return;
+  
+  resetDrawMachine();
+  drawState.isRunning = true;
+  
+  const startBtn = document.getElementById('start-draw-btn');
+  startBtn.disabled = true;
+  startBtn.innerHTML = '<i data-lucide="loader" class="animate-spin"></i> ĐANG QUAY...';
+  lucide.createIcons();
+  
+  document.getElementById('draw-chamber-icon').style.display = 'none';
+  document.getElementById('draw-spinner').style.display = 'block';
+  
+  const all = Array.from({length: 55}, (_, i) => i + 1);
+  const pickedNums = [];
+  
+  // Pick 6 main numbers + 1 special bonus number
+  while(pickedNums.length < 7) {
+    const r = Math.floor(Math.random() * all.length);
+    pickedNums.push(all.splice(r, 1)[0]);
+  }
+
+  const mainDraw = pickedNums.slice(0, 6).sort((a,b)=>a-b);
+  const specialDraw = pickedNums[6];
+
+  let drawStep = 0;
+  document.getElementById('draw-status').textContent = 'Đang tiến hành thổi bóng quay số...';
+
+  drawState.timer = setInterval(() => {
+    Sound.playDrumRoll();
+
+    if (drawStep < 6) {
+      // Reveal a main ball
+      const num = mainDraw[drawStep];
+      drawState.results.push(num);
+      
+      const slot = document.getElementById(`slot-${drawStep}`);
+      slot.className = 'draw-ball-slot filled';
+      slot.innerHTML = `
+        <div class="ball animate" style="width:38px;height:38px;font-size:14px;box-shadow:inset -2px -2px 5px rgba(0,0,0,0.6), inset 2px 2px 5px rgba(255,255,255,0.3);">
+          ${String(num).padStart(2, '0')}
+        </div>
+      `;
+      Sound.playPop(drawStep);
+      drawStep++;
+      document.getElementById('draw-status').textContent = `Đã tìm thấy bóng chính thứ ${drawStep}: [${String(num).padStart(2,'0')}]`;
+    } 
+    else if (drawStep === 6) {
+      // Reveal bonus special ball
+      drawState.special = specialDraw;
+      
+      const slot = document.getElementById('slot-special');
+      slot.className = 'draw-ball-slot filled';
+      slot.innerHTML = `
+        <div class="ball special animate" style="width:38px;height:38px;font-size:14px;box-shadow:inset -2px -2px 5px rgba(0,0,0,0.6), inset 2px 2px 5px rgba(255,255,255,0.4);">
+          ${String(specialDraw).padStart(2, '0')}
+        </div>
+      `;
+      Sound.playPop(7);
+      drawStep++;
+      document.getElementById('draw-status').textContent = `Tìm thấy bóng phụ Jackpot 2: [${String(specialDraw).padStart(2,'0')}]`;
+    } 
+    else {
+      // Completion and Ticket Checking
+      clearInterval(drawState.timer);
+      drawState.isRunning = false;
+      document.getElementById('draw-spinner').style.display = 'none';
+      document.getElementById('draw-status').textContent = 'Quy trình quay thưởng kết thúc hoàn tất!';
+      startBtn.innerHTML = '<i data-lucide="check"></i> ĐÃ HOÀN TẤT';
+      lucide.createIcons();
+      
+      checkSavedTicketsAgainstDraw(mainDraw, specialDraw);
+    }
+  }, 1000);
+}
+
+function checkSavedTicketsAgainstDraw(drawNums, specialNum) {
+  if (savedTickets.length === 0) {
+    showToast('Kết quả quay thưởng xong! Hãy lưu vé để sử dụng chức năng dò vé tự động.', 'info');
+    return;
+  }
+
+  let totalWins = 0;
+  let jackpot1 = false;
+  let jackpot2 = false;
+
+  savedTickets.forEach(ticket => {
+    let matchesCount = 0;
+    let specialMatch = false;
+
+    // Check each ball in UI
+    const ticketElement = document.getElementById(`ticket-${ticket.id}`);
+    const balls = ticketElement.querySelectorAll('.ticket-ball');
+
+    balls.forEach(ball => {
+      const num = parseInt(ball.dataset.num);
+      if (drawNums.includes(num)) {
+        ball.classList.add('match');
+        matchesCount++;
+      } else if (num === specialNum) {
+        ball.classList.add('match-special');
+        specialMatch = true;
+      }
+    });
+
+    // Award Evaluation
+    let prize = '';
+    if (matchesCount === 6) {
+      prize = 'JACKPOT 1';
+      jackpot1 = true;
+    } else if (matchesCount === 5 && specialMatch) {
+      prize = 'JACKPOT 2';
+      jackpot2 = true;
+    } else if (matchesCount === 5) {
+      prize = 'Giải Nhất';
+    } else if (matchesCount === 4) {
+      prize = 'Giải Nhì';
+    } else if (matchesCount === 3) {
+      prize = 'Giải Ba';
+    }
+
+    if (prize) {
+      totalWins++;
+      const badge = document.getElementById(`badge-${ticket.id}`);
+      badge.textContent = prize;
+      badge.style.display = 'block';
+      
+      // Color code special prizes
+      if (prize.includes('JACKPOT')) {
+        badge.style.color = '#FFC72C';
+        badge.style.background = 'rgba(255,199,44,0.15)';
+        badge.style.borderColor = 'rgba(255,199,44,0.5)';
+      } else {
+        badge.style.color = '#10B981';
+        badge.style.background = 'rgba(16,185,129,0.15)';
+        badge.style.borderColor = 'rgba(16,185,129,0.5)';
+      }
+    }
+  });
+
+  const alertBox = document.getElementById('draw-checker-alert');
+  const alertText = document.getElementById('draw-checker-text');
+
+  if (totalWins > 0) {
+    Sound.playTrophySound();
+    alertBox.style.display = 'flex';
+    alertBox.style.background = 'rgba(16, 185, 129, 0.08)';
+    alertBox.style.color = '#10B981';
+    alertText.textContent = `Tuyệt vời! Phát hiện ${totalWins} vé đã lưu trúng giải thưởng!`;
+    showToast(`Dò vé: Phát hiện ${totalWins} vé số trúng giải!`, 'success');
+  } else {
+    alertBox.style.display = 'flex';
+    alertBox.style.background = 'rgba(255, 51, 75, 0.08)';
+    alertBox.style.borderColor = 'rgba(255, 51, 75, 0.2)';
+    alertBox.style.color = '#FF334B';
+    alertText.textContent = 'Rất tiếc, các vé đã lưu không khớp đủ số trúng thưởng đợt này. Chúc bạn may mắn lần sau!';
+    showToast('Kết quả dò vé: Không trúng giải.', 'info');
+  }
+}
+
+// --- CANVAS MOCK TICKET DESIGN EXPORT ---
+function drawTicketOnCanvas(nums, dateStr, callback) {
+  const canvas = document.getElementById('export-canvas');
+  const ctx = canvas.getContext('2d');
+
+  canvas.width = 600;
+  canvas.height = 360;
+
+  // Background gradient
+  const grad = ctx.createLinearGradient(0, 0, 600, 360);
+  grad.addColorStop(0, '#0F0F15');
+  grad.addColorStop(1, '#07070A');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 600, 360);
+
+  // Decorative subtle outer border
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+  ctx.lineWidth = 10;
+  ctx.strokeRect(5, 5, 590, 350);
+
+  // Neon gradient top border
+  const neon = ctx.createLinearGradient(10, 10, 590, 10);
+  neon.addColorStop(0, '#FF334B');
+  neon.addColorStop(1, '#FFC72C');
+  ctx.fillStyle = neon;
+  ctx.fillRect(10, 10, 580, 4);
+
+  // Draw Logo Badge left
+  ctx.fillStyle = '#E51937';
+  ctx.beginPath();
+  ctx.roundRect(40, 40, 56, 56, 12);
+  ctx.fill();
+
+  // Draw Logo text in badge
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = 'bold 28px "Space Grotesk", sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('LTN', 68, 78);
+
+  // Brand Name texts
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = 'bold 22px "Space Grotesk", sans-serif';
+  ctx.fillText('LÊ TUẤN NGHĨA', 110, 64);
+  
+  ctx.fillStyle = '#FFC72C';
+  ctx.font = 'bold 11px "Space Grotesk", sans-serif';
+  ctx.fillText('VIETLOTT POWER 6/55 LUCKY TICKET', 110, 84);
+
+  // Draw horizontal dashed divider
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.15)';
+  ctx.lineWidth = 2;
+  ctx.setLineDash([8, 6]);
+  ctx.beginPath();
+  ctx.moveTo(40, 120);
+  ctx.lineTo(560, 120);
+  ctx.stroke();
+  ctx.setLineDash([]); // reset
+
+  // Title of Mode and Date
+  ctx.fillStyle = '#9CA3AF';
+  ctx.font = '13px "Mulish", sans-serif';
+  ctx.fillText('Thời gian tạo: ' + dateStr, 40, 150);
+
+  ctx.textAlign = 'right';
+  ctx.fillText('Hệ thống: Chọn Số Ngẫu Nhiên', 560, 150);
+
+  // Draw 6 Lottery Balls
+  ctx.textAlign = 'center';
+  const startX = 80;
+  const gap = 88;
+  const y = 220;
+  const radius = 30;
+
+  nums.forEach((n, idx) => {
+    const cx = startX + idx * gap;
+    
+    // Draw shadows
+    ctx.shadowBlur = 15;
+    ctx.shadowColor = 'rgba(229, 25, 55, 0.4)';
+    
+    // Draw ball body with radial lighting gradient
+    const ballGrad = ctx.createRadialGradient(cx - 8, y - 8, 2, cx, y, radius);
+    ballGrad.addColorStop(0, '#FF5266');
+    ballGrad.addColorStop(0.6, '#D80027');
+    ballGrad.addColorStop(1, '#800014');
+    
+    ctx.fillStyle = ballGrad;
+    ctx.beginPath();
+    ctx.arc(cx, y, radius, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Reset shadow
+    ctx.shadowBlur = 0;
+
+    // Draw white glossy crescent edge
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(cx, y, radius - 2, Math.PI * 1.2, Math.PI * 1.8);
+    ctx.stroke();
+
+    // Draw Text number inside
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = 'bold 22px "Space Grotesk", sans-serif';
+    // Center text vertically
+    ctx.fillText(String(n).padStart(2, '0'), cx, y + 8);
+  });
+
+  // Footer mock barcode/QR lines
+  ctx.fillStyle = '#555866';
+  ctx.font = 'italic 11px "Mulish", sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillText('Chúc bạn may mắn trúng giải lớn Jackpot 6/55!', 40, 310);
+
+  ctx.textAlign = 'right';
+  ctx.fillStyle = '#FFC72C';
+  ctx.font = 'bold 12px "Space Grotesk", sans-serif';
+  ctx.fillText('JACKPOT 1 KHỞI ĐIỂM: 30 TỶ VNĐ', 560, 310);
+
+  // Invoke callback when canvas drawing completes
+  setTimeout(callback, 50);
+}
+
+function downloadTicketImage() {
+  if (currentGeneratedNumbers.length === 0) return;
+  Sound.playClick();
+  const now = new Date();
+  const dateStr = `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth()+1).padStart(2, '0')}/${now.getFullYear()}`;
+  
+  drawTicketOnCanvas(currentGeneratedNumbers, dateStr, () => {
+    const canvas = document.getElementById('export-canvas');
+    const link = document.createElement('a');
+    link.download = `Vietlott_LTN_${currentGeneratedNumbers.join('_')}.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    showToast('Tải ảnh vé số thành công!', 'success');
+  });
+}
+
+function downloadSpecificTicketImage(nums, dateStr) {
+  Sound.playClick();
+  drawTicketOnCanvas(nums, dateStr, () => {
+    const canvas = document.getElementById('export-canvas');
+    const link = document.createElement('a');
+    link.download = `Vietlott_LTN_${nums.join('_')}.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    showToast('Tải ảnh vé số thành công!', 'success');
+  });
+}
+
+// --- UTILITY TOAST NOTIFICATIONS ---
+function showToast(message, type = 'info') {
+  const container = document.getElementById('toast-container');
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  
+  let icon = 'info';
+  if (type === 'success') icon = 'check-circle';
+  if (type === 'error') icon = 'alert-triangle';
+
+  toast.innerHTML = `<i data-lucide="${icon}"></i> <span>${message}</span>`;
+  container.appendChild(toast);
+  lucide.createIcons();
+
+  // Show transition
+  setTimeout(() => toast.classList.add('show'), 10);
+
+  // Auto remove
+  setTimeout(() => {
+    toast.classList.remove('show');
+    setTimeout(() => toast.remove(), 300);
+  }, 3000);
+}
+
+// --- ON DOCUMENT READY INITIALIZATION ---
+window.onload = function() {
+  // Initialize mobile tab layout
+  document.body.classList.add('show-tab-1');
+  
+  lucide.createIcons();
+  generate();
+  loadSavedTickets();
+  loadHistory();
+  
+  // Auto sync in the background on startup after a short delay
+  // Only trigger sync if we didn't successfully load the scraper results.json
+  setTimeout(() => {
+    const syncStatus = document.getElementById('sync-status');
+    if (!syncStatus || syncStatus.textContent !== 'Đồng bộ từ JSON') {
+      syncRealtimeResults();
+    }
+  }, 1500);
+};
+</script>
+</body>
+</html>
